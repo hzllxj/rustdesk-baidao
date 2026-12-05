@@ -1,6 +1,6 @@
 # 杭州百道定制版 / Hangzhou Baidao customization
 
-本分支 (`baidao-custom`) 为杭州百道定制版 RustDesk 客户端源码，基于
+本分支 (`baidao-custom-sos`，SOS 版) 为杭州百道定制版 RustDesk 客户端源码，基于
 `rustdesk/rustdesk` 官方仓库 fork。
 
 ## 1. 中继服务器与端口
@@ -26,7 +26,7 @@
 
 | 位置 | 原内容 | 新内容 |
 |---|---|---|
-| 首页标题 (`Your Desktop`) | 你的桌面 | 杭州百道欢迎您 |
+| 首页标题 (`Your Desktop`) | 你的桌面 | 杭州百道 SOS版 |
 | 副标题 (`desk_tip`) | 你的桌面可以通过下面的 ID 和密码访问。 | 杭州百道欢迎您,本设备可通过下面的 ID 和密码访问。 |
 | 安装提示 | …将 RustDesk 安装到系统… | …将杭州百道远程协助安装到系统… |
 
@@ -50,7 +50,12 @@ cd flutter && flutter build windows --release
 `Apply Hangzhou Baidao customization` 步骤：文案补丁幂等（源码已定制时跳过），
 子模块补丁每次构建都应用。
 
-## 4. 已交付产物
+## 4. 说明：本分支为 SOS 版
+
+与 `baidao-custom` 相比，仅首页标题不同（`杭州百道 SOS版`），
+服务器、公钥、端口、副标题、安装提示完全一致。
+
+## 5. 已交付产物
 
 GitHub Actions run `47519069012` 生成并已验证（二进制内含新服务器、新公钥与
 定制文案，旧服务器 `rs-ny.rustdesk.com` 已不存在）：
@@ -62,7 +67,7 @@ GitHub Actions run `47519069012` 生成并已验证（二进制内含新服务�
 产物为**未签名**构建，首次运行可能被 Windows SmartScreen 拦截，
 选择「更多信息 → 仍要运行」即可。
 
-## 5. 备注
+## 6. 备注
 
 如需让 `hbb_common` 的定制也以源码形式固化（而非构建时补丁），需另外 fork
 `rustdesk/hbb_common`、修改其 `src/config.rs`，并调整本仓库 `.gitmodules` 与
