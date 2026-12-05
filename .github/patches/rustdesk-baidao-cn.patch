@@ -5,7 +5,7 @@
          ("Status", "状态"),
 -        ("Your Desktop", "你的桌面"),
 -        ("desk_tip", "你的桌面可以通过下面的 ID 和密码访问。"),
-+        ("Your Desktop", "杭州百道欢迎您"),
++        ("Your Desktop", "杭州百道 SOS版"),
 +        ("desk_tip", "杭州百道欢迎您,本设备可通过下面的 ID 和密码访问。"),
          ("Password", "密码"),
          ("Ready", "就绪"),
