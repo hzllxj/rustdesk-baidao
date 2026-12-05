@@ -2,7 +2,7 @@ lazy_static::lazy_static! {
 pub static ref T: std::collections::HashMap<&'static str, &'static str> =
     [
         ("Status", "状态"),
-        ("Your Desktop", "杭州百道欢迎您"),
+        ("Your Desktop", "杭州百道 SOS版"),
         ("desk_tip", "杭州百道欢迎您,本设备可通过下面的 ID 和密码访问。"),
         ("Password", "密码"),
         ("Ready", "就绪"),
