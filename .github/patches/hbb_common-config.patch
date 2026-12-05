@@ -1,0 +1,21 @@
+--- a/libs/hbb_common/src/config.rs
++++ b/libs/hbb_common/src/config.rs
+@@ -114,11 +114,11 @@
+ ];
+ 
+-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
+-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+-
+-pub const RENDEZVOUS_PORT: i32 = 21116;
+-pub const RELAY_PORT: i32 = 21117;
+-pub const WS_RENDEZVOUS_PORT: i32 = 21118;
+-pub const WS_RELAY_PORT: i32 = 21119;
++pub const RENDEZVOUS_SERVERS: &[&str] = &["wf.zonespace.dpdns.org:19996"];
++pub const RS_PUB_KEY: &str = "PZJirHNjsTBQZXeTwYjuWrgaHQnJAzbpBEH+e+mBnkU=";
++
++pub const RENDEZVOUS_PORT: i32 = 19996;
++pub const RELAY_PORT: i32 = 19997;
++pub const WS_RENDEZVOUS_PORT: i32 = 19998;
++pub const WS_RELAY_PORT: i32 = 19999;
+ 
+ #[inline]
