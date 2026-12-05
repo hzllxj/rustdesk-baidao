@@ -223,6 +223,56 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization
+        shell: bash
+        run: |
+          cat > rustdesk-baidao-cn.patch <<'PATCH_CN_EOF'
+          --- a/src/lang/cn.rs
+          +++ b/src/lang/cn.rs
+          @@ -3,6 +3,6 @@
+               [
+                   ("Status", "状态"),
+          -        ("Your Desktop", "你的桌面"),
+          -        ("desk_tip", "你的桌面可以通过下面的 ID 和密码访问。"),
+          +        ("Your Desktop", "杭州百道欢迎您"),
+          +        ("desk_tip", "杭州百道欢迎您,本设备可通过下面的 ID 和密码访问。"),
+                   ("Password", "密码"),
+                   ("Ready", "就绪"),
+          @@ -146,5 +146,5 @@
+                   ("Set Password", "设置密码"),
+                   ("OS Password", "操作系统密码"),
+          -        ("install_tip", "你正在运行未安装版本，由于 UAC 限制，作为被控端，会在某些情况下无法控制鼠标键盘，或者录制屏幕，请点击下面的按钮将 RustDesk 安装到系统，从而规避上述问题。"),
+          +        ("install_tip", "你正在运行未安装版本，由于 UAC 限制，作为被控端，会在某些情况下无法控制鼠标键盘，或者录制屏幕，请点击下面的按钮将杭州百道远程协助安装到系统，从而规避上述问题。"),
+                   ("Click to upgrade", "点击这里升级"),
+                   ("Configure", "配置"),
+          PATCH_CN_EOF
+          cat > hbb_common-config.patch <<'PATCH_HBB_EOF'
+          --- a/libs/hbb_common/src/config.rs
+          +++ b/libs/hbb_common/src/config.rs
+          @@ -114,11 +114,11 @@
+           ];
+ 
+          -pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
+          -pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+          -
+          -pub const RENDEZVOUS_PORT: i32 = 21116;
+          -pub const RELAY_PORT: i32 = 21117;
+          -pub const WS_RENDEZVOUS_PORT: i32 = 21118;
+          -pub const WS_RELAY_PORT: i32 = 21119;
+          +pub const RENDEZVOUS_SERVERS: &[&str] = &["wf.zonespace.dpdns.org:19996"];
+          +pub const RS_PUB_KEY: &str = "PZJirHNjsTBQZXeTwYjuWrgaHQnJAzbpBEH+e+mBnkU=";
+          +
+          +pub const RENDEZVOUS_PORT: i32 = 19996;
+          +pub const RELAY_PORT: i32 = 19997;
+          +pub const WS_RENDEZVOUS_PORT: i32 = 19998;
+          +pub const WS_RELAY_PORT: i32 = 19999;
+ 
+           #[inline]
+          PATCH_HBB_EOF
+          git apply rustdesk-baidao-cn.patch
+          cd libs/hbb_common
+          git apply ../../hbb_common-config.patch
+          cd ../..
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -662,6 +712,56 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization
+        shell: bash
+        run: |
+          cat > rustdesk-baidao-cn.patch <<'PATCH_CN_EOF'
+          --- a/src/lang/cn.rs
+          +++ b/src/lang/cn.rs
+          @@ -3,6 +3,6 @@
+               [
+                   ("Status", "状态"),
+          -        ("Your Desktop", "你的桌面"),
+          -        ("desk_tip", "你的桌面可以通过下面的 ID 和密码访问。"),
+          +        ("Your Desktop", "杭州百道欢迎您"),
+          +        ("desk_tip", "杭州百道欢迎您,本设备可通过下面的 ID 和密码访问。"),
+                   ("Password", "密码"),
+                   ("Ready", "就绪"),
+          @@ -146,5 +146,5 @@
+                   ("Set Password", "设置密码"),
+                   ("OS Password", "操作系统密码"),
+          -        ("install_tip", "你正在运行未安装版本，由于 UAC 限制，作为被控端，会在某些情况下无法控制鼠标键盘，或者录制屏幕，请点击下面的按钮将 RustDesk 安装到系统，从而规避上述问题。"),
+          +        ("install_tip", "你正在运行未安装版本，由于 UAC 限制，作为被控端，会在某些情况下无法控制鼠标键盘，或者录制屏幕，请点击下面的按钮将杭州百道远程协助安装到系统，从而规避上述问题。"),
+                   ("Click to upgrade", "点击这里升级"),
+                   ("Configure", "配置"),
+          PATCH_CN_EOF
+          cat > hbb_common-config.patch <<'PATCH_HBB_EOF'
+          --- a/libs/hbb_common/src/config.rs
+          +++ b/libs/hbb_common/src/config.rs
+          @@ -114,11 +114,11 @@
+           ];
+ 
+          -pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
+          -pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+          -
+          -pub const RENDEZVOUS_PORT: i32 = 21116;
+          -pub const RELAY_PORT: i32 = 21117;
+          -pub const WS_RENDEZVOUS_PORT: i32 = 21118;
+          -pub const WS_RELAY_PORT: i32 = 21119;
+          +pub const RENDEZVOUS_SERVERS: &[&str] = &["wf.zonespace.dpdns.org:19996"];
+          +pub const RS_PUB_KEY: &str = "PZJirHNjsTBQZXeTwYjuWrgaHQnJAzbpBEH+e+mBnkU=";
+          +
+          +pub const RENDEZVOUS_PORT: i32 = 19996;
+          +pub const RELAY_PORT: i32 = 19997;
+          +pub const WS_RENDEZVOUS_PORT: i32 = 19998;
+          +pub const WS_RELAY_PORT: i32 = 19999;
+ 
+           #[inline]
+          PATCH_HBB_EOF
+          git apply rustdesk-baidao-cn.patch
+          cd libs/hbb_common
+          git apply ../../hbb_common-config.patch
+          cd ../..
       - name: Install LLVM and Clang
         uses: rustdesk-org/install-llvm-action-32bit@6aa7d9ad3df84dff01cd4596dd0fc880a7f47fce # no release tag; commit 2026-05-26
         with:
