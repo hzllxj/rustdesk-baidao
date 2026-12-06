@@ -2516,6 +2516,16 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // Hangzhou Baidao SOS edition: controlled-side-only client.
+    // Force "conn-type=incoming" so hbb_common::config::is_incoming_only() is
+    // true: the home window shows only the local ID/password and every
+    // outgoing connection is rejected. The host/server side (being controlled)
+    // still starts normally in core_main.rs. Must run before any early return.
+    config::HARD_SETTINGS
+        .write()
+        .unwrap()
+        .insert("conn-type".to_owned(), "incoming".to_owned());
+
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
