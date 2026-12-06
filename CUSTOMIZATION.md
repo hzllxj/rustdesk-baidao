@@ -50,19 +50,49 @@ cd flutter && flutter build windows --release
 `Apply Hangzhou Baidao customization` 步骤：文案补丁幂等（源码已定制时跳过），
 子模块补丁每次构建都应用。
 
-## 4. 说明：本分支为 SOS 版
+## 4. 说明：本分支为 SOS 被控专用版
 
-与 `baidao-custom` 相比，仅首页标题不同（`杭州百道 SOS版`），
-服务器、公钥、端口、副标题、安装提示完全一致。
+**分工**：`baidao-custom`（主定制版）供工程师使用，可主动连接客户；
+`baidao-custom-sos`（本分支）供客户/被协助方使用，**只能被控，不能主动连接别人**。
+
+定制差异（相对 `baidao-custom`）：
+
+| 项 | 主定制版 | SOS 被控专用版 |
+|---|---|---|
+| 首页标题 | 杭州百道欢迎您 | 杭州百道 SOS版 |
+| 连接方向 | 双向（可主控、可被控） | 仅入站（incoming-only） |
+| 首页 | 左右双栏（含输入对方 ID 的连接面板） | 单栏，只显示本机 ID 与密码 |
+| 主动外连 | 允许 | 拒绝（`src/client.rs` 的 `is_incoming_only()` 检查） |
+| 被控服务 | 正常启动 | 正常启动（`core_main.rs` 无条件 `start_server`） |
+| 设置项 | 完整 | 隐藏主控相关设置 |
+
+**实现位置**：`src/common.rs` 的 `load_custom_client()` 开头写入
+`HARD_SETTINGS["conn-type"] = "incoming"`，使
+`hbb_common::config::is_incoming_only()` 返回 true。RustDesk 原生支持此模式；
+官方 `custom.txt` 需 RustDesk 私钥签名，无法自行生成，故在源码启动时注入。
+
+**复现补丁**：`.github/patches/incoming-only.patch`（上游同步后重新应用）。
+
+**生效时点**：该改动已提交到本分支，但账号 Actions 额度已耗尽、冻结至
+2027-01-01 额度重置，因此**当前已交付的 SOS 包仍是双向客户端**。
+额度重置后重新编译本分支，产出的包才是被控专用版。
+
+**客户侧使用方式**：解压后直接运行 `rustdesk.exe`，窗口只显示 ID 和密码；
+把 ID 告知工程师，工程师用主定制版输入 ID 并填入默认远程密码即可连接。
+无需点任何按钮，也无需安装（未安装版受 UAC 限制时可按提示安装）。
 
 ## 5. 已交付产物
 
-GitHub Actions run `47519069012` 生成并已验证（二进制内含新服务器、新公钥与
-定制文案，旧服务器 `rs-ny.rustdesk.com` 已不存在）：
+最新一轮私有仓库重编由 GitHub Actions run `47604847494` 生成（2026-12-06），
+三个 Windows 架构均 `success`，产物 6 个包已下载并通过逐项校验，见交付目录
+`new-artifacts/` 与 `new-artifacts/verify.txt`：
 
-- `rustdesk-unsigned-windows-x86_64.zip`
-- `rustdesk-unsigned-windows-x86.zip`
-- `rustdesk-unsigned-windows-aarch64.zip`
+- `rustdesk-sos-windows-x86_64.zip`（64 位，33.9 MB）
+- `rustdesk-sos-windows-x86.zip`（32 位，18.5 MB）
+- `rustdesk-sos-windows-aarch64.zip`（ARM64，32.3 MB）
+
+> 注意：这批包编译于「被控专用」改动**之前**，因此仍是双向客户端。
+> 被控专用版需等 2027-01-01 额度重置后重新编译。
 
 产物为**未签名**构建，首次运行可能被 Windows SmartScreen 拦截，
 选择「更多信息 → 仍要运行」即可。
