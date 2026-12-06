@@ -72,3 +72,24 @@ GitHub Actions run `47519069012` 生成并已验证（二进制内含新服务�
 如需让 `hbb_common` 的定制也以源码形式固化（而非构建时补丁），需另外 fork
 `rustdesk/hbb_common`、修改其 `src/config.rs`，并调整本仓库 `.gitmodules` 与
 submodule gitlink 指向该 fork。
+
+## 7. 默认远程密码
+
+定制版在**首次启动且从未设置过永久密码**时，会自动写入一个默认远程密码：
+
+| 项目 | 值 |
+|---|---|
+| 默认远程密码 | `Rectrl#1109` |
+
+实现方式：`src/server.rs` 的 `start_server()` 在 `is_server` 为真时调用
+`ensure_default_permanent_password()`，通过 `Config::has_permanent_password()`
+判断是否已存在密码；仅在不存在时调用 `Config::set_permanent_password()` 写入。
+
+行为说明：
+
+- 只在密码为空时写入，用户之后自行修改的密码不会被覆盖
+- 密码以 RustDesk 自身的加盐哈希格式存储，不是明文
+- 与 `baidao-custom` / `baidao-custom-sos` 无关，两个分支使用同一个默认密码
+- 若客户端此前已设置过密码，升级后仍保留原密码
+
+对应补丁：`.github/patches/default-password.patch`（用于从干净源码复现）。
