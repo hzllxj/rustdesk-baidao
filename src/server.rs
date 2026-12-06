@@ -652,6 +652,23 @@ pub async fn start_server(_is_server: bool) {
     crate::RendezvousMediator::start_all().await;
 }
 
+/// Hangzhou Baidao customization: install a default permanent password on first run.
+///
+/// Only writes when no permanent password (local or preset) exists yet, so a password
+/// changed later by the user is never overwritten by this default.
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+fn ensure_default_permanent_password() {
+    const DEFAULT_PERMANENT_PASSWORD: &str = "Rectrl#1109";
+    if Config::has_permanent_password() {
+        return;
+    }
+    if Config::set_permanent_password(DEFAULT_PERMANENT_PASSWORD) {
+        log::info!("Hangzhou Baidao: default permanent password installed");
+    } else {
+        log::error!("Hangzhou Baidao: failed to install default permanent password");
+    }
+}
+
 /// Start the host server that allows the remote peer to control the current machine.
 ///
 /// # Arguments
@@ -676,6 +693,7 @@ pub async fn start_server(is_server: bool, no_server: bool) {
     });
 
     if is_server {
+        ensure_default_permanent_password();
         #[cfg(windows)]
         if !crate::is_server() {
             if let Err(err) = start_gui_ipc().await {
