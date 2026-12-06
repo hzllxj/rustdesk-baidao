@@ -230,6 +230,10 @@ jobs:
           if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
             git apply .github/patches/rustdesk-baidao-cn.patch
           fi
+          # src/server.rs default permanent password; apply only if still clean.
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
           # libs/hbb_common is a git submodule; its config must be patched at build time.
           git apply .github/patches/hbb_common-config.patch
 
@@ -678,6 +682,10 @@ jobs:
           # src/lang/cn.rs is customized in-repo on this branch; apply only if still clean.
           if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
             git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          # src/server.rs default permanent password; apply only if still clean.
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
           fi
           # libs/hbb_common is a git submodule; its config must be patched at build time.
           git apply .github/patches/hbb_common-config.patch
