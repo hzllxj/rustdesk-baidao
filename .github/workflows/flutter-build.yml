@@ -914,6 +914,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
+
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -1042,6 +1056,20 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
 
       - name: Import the codesign cert
         if: env.MACOS_P12_BASE64 != null
@@ -2123,6 +2151,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
+
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
         with:
@@ -2583,6 +2625,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
         with:
@@ -2883,6 +2939,20 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
 
       - name: Modify vcpkg.json for armv7
         if: matrix.job.vcpkg-triplet == 'arm-linux'
@@ -3261,6 +3331,20 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
 
       - name: Prepare env
         run: |
