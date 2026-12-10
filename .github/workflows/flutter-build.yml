@@ -1621,6 +1621,20 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
+
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.
         shell: bash
@@ -1922,6 +1936,20 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization (Android)
+        shell: bash
+        run: |
+          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
+          if git apply --check .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
+            git apply .github/patches/rustdesk-baidao-cn.patch
+          fi
+          if git apply --check .github/patches/default-password.patch 2>/dev/null; then
+            git apply .github/patches/default-password.patch
+          fi
+          if git apply --check .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply .github/patches/hbb_common-config.patch
+          fi
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
