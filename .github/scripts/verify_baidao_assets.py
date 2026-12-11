@@ -183,7 +183,8 @@ def run_case(label, kind, ref, expect, optional):
     opt = {k: False for k in optional}
     neg = {k: False for k in OLD}
     # 主控版不应含 SOS 标题，用于反向确认分支来源
-    neg_sos = {k: "" for k in (NOT_CN if label.startswith("custom/") else {})}
+    neg_sos_src = NOT_CN if label.startswith("custom/") else {}
+    neg_sos = {}
     for nm, b in parts:
         for k, v in expect.items():
             if not hits[k] and v in b:
@@ -195,8 +196,8 @@ def run_case(label, kind, ref, expect, optional):
         for k, v in OLD.items():
             if v in b:
                 neg[k] = True
-        for k, v in neg_sos.items():
-            if v in b and not neg_sos[k]:
+        for k, v in neg_sos_src.items():
+            if v in b and k not in neg_sos:
                 neg_sos[k] = nm
 
     ok = True
@@ -213,8 +214,8 @@ def run_case(label, kind, ref, expect, optional):
         if bad:
             ok = False
         print(f"    {k:18s} {'PRESENT(bad)' if bad else 'absent(good)'}", flush=True)
-    for k in neg_sos:
-        loc = neg_sos[k]
+    for k in neg_sos_src:
+        loc = neg_sos.get(k, "")
         print(f"    {k:18s} {'INFO present in ' + loc[:60] if loc else 'absent'}", flush=True)
     print(f"  VERDICT: {'PASS' if ok else 'FAIL'}", flush=True)
     RESULTS.append((label, "PASS" if ok else "FAIL"))
