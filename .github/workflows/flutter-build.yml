@@ -244,6 +244,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Ensure unzip is available (Hangzhou Baidao runner fix)
         shell: pwsh
         run: |
@@ -713,6 +727,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Ensure unzip is available (Hangzhou Baidao runner fix)
         shell: pwsh
         run: |
@@ -967,6 +995,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -1116,6 +1158,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Import the codesign cert
         if: env.MACOS_P12_BASE64 != null
         uses: apple-actions/import-codesign-certs@253ddeeac23f2bdad1646faac5c8c2832e800071 # v1
@@ -1714,6 +1770,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Check JNI natives are in ffi.FFI
         # Custom clients rename com.carriez.flutter_hbb; only ffi.FFI keeps its name.
         shell: bash
@@ -2036,6 +2106,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -2228,6 +2312,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
         with:
@@ -2708,6 +2806,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@e97e2d8cc328f1b50210efc529dca0028893a2d9 # v1
         with:
@@ -3035,6 +3147,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Modify vcpkg.json for armv7
         if: matrix.job.vcpkg-triplet == 'arm-linux'
         run: |
@@ -3294,6 +3420,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -3390,6 +3530,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -3473,6 +3627,20 @@ jobs:
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
 
+          # Hangzhou Baidao: fail loudly instead of silently skipping patches
+          missing=0
+          grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
+          grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
+          grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
+          grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
+          if [ -f .github/patches/incoming-only.patch ]; then
+            grep -q 'conn-type' src/common.rs || { echo "::error::incoming-only mode missing"; missing=1; }
+          fi
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Hangzhou Baidao customization incomplete - refusing to publish uncustomized binaries"
+            exit 1
+          fi
       - name: Prepare env
         run: |
           sudo apt-get update -y
