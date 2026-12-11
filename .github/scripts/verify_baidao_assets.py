@@ -119,10 +119,15 @@ def _7z_extract(path, tmp):
     for root, _, files in os.walk(tmp):
         for fn in files:
             fp = os.path.join(root, fn)
-            if os.path.getsize(fp) > 150 * 1024 * 1024:
+            try:
+                if os.path.islink(fp) or not os.path.isfile(fp):
+                    continue
+                if os.path.getsize(fp) > 150 * 1024 * 1024:
+                    continue
+                with open(fp, "rb") as f:
+                    out.append((os.path.relpath(fp, tmp), f.read()))
+            except Exception:
                 continue
-            with open(fp, "rb") as f:
-                out.append((os.path.relpath(fp, tmp), f.read()))
     return out
 
 
