@@ -1,0 +1,36 @@
+diff --git a/src/common.rs b/src/common.rs
+index b017dd1..c2ce3dd 100644
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -1067,13 +1067,8 @@ pub fn is_modifier(evt: &KeyEvent) -> bool {
+ }
+ 
+ pub fn check_software_update() {
+-    if is_custom_client() {
+-        return;
+-    }
+-    let opt = LocalConfig::get_option(keys::OPTION_ENABLE_CHECK_UPDATE);
+-    if config::option2bool(keys::OPTION_ENABLE_CHECK_UPDATE, &opt) {
+-        std::thread::spawn(move || allow_err!(do_check_software_update()));
+-    }
++    // Hangzhou Baidao: startup update checks are permanently disabled.
++    log::info!("Hangzhou Baidao: startup update check disabled");
+ }
+ 
+ pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
+diff --git a/src/updater.rs b/src/updater.rs
+index 5337439..eae9001 100644
+--- a/src/updater.rs
++++ b/src/updater.rs
+@@ -186,7 +186,11 @@ fn start_auto_update_check_(rx_msg: Receiver<UpdateMsg>) {
+     }
+ }
+ 
++#[allow(unreachable_code, unused_variables)]
+ fn check_update(manually: bool) -> ResultType<()> {
++    // Hangzhou Baidao: all automatic and manual update checks are disabled.
++    log::info!("Hangzhou Baidao: update check disabled");
++    return Ok(());
+     // On macOS, auto-update is handled by check_update_as_root() in the service process.
+     // The shared check_update() path is only used for manual update checks from the GUI.
+     #[cfg(target_os = "macos")]

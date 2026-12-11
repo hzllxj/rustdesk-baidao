@@ -66,7 +66,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_CMAKE_VERSION: "4.3.0"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "1.5.3"
+  VERSION: "1.5.5"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -127,6 +127,7 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Install Syft
@@ -221,21 +222,27 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # src/lang/cn.rs is customized in-repo on this branch; apply only if still clean.
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          # src/server.rs default permanent password; apply only if still clean.
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
+          # libs/hbb_common is a submodule; patched at build time after checkout.
+          if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
-          # libs/hbb_common is a git submodule; its config must be patched at build time.
-          git apply --ignore-whitespace .github/patches/hbb_common-config.patch
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -480,7 +487,7 @@ jobs:
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
         shell: bash
         run: |
-          pip3 install requests argparse
+          pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
 
       - name: Verify Windows Flutter version
@@ -674,21 +681,27 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # src/lang/cn.rs is customized in-repo on this branch; apply only if still clean.
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          # src/server.rs default permanent password; apply only if still clean.
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
+          # libs/hbb_common is a submodule; patched at build time after checkout.
+          if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
-          # libs/hbb_common is a git submodule; its config must be patched at build time.
-          git apply --ignore-whitespace .github/patches/hbb_common-config.patch
 
       - name: Install LLVM and Clang
         uses: rustdesk-org/install-llvm-action-32bit@6aa7d9ad3df84dff01cd4596dd0fc880a7f47fce # no release tag; commit 2026-05-26
@@ -802,7 +815,7 @@ jobs:
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
         shell: bash
         run: |
-          pip3 install requests argparse
+          pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./Release/
 
       - name: Verify Windows Sciter version
@@ -912,18 +925,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -1055,18 +1074,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -1647,18 +1672,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -1963,18 +1994,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -2149,18 +2186,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -2623,18 +2666,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -2656,6 +2705,10 @@ jobs:
         run: |
           set -euo pipefail
           sudo sed -i 's/^Types: deb$/Types: deb\nArchitectures: amd64/' /etc/apt/sources.list.d/ubuntu.sources
+          # Multi-Arch: same packages such as linux-libc-dev need one version for amd64 and riscv64.
+          # The runner's Azure mirror can lag ports.ubuntu.com by hours, so take amd64 from the
+          # archive that ports is published with.
+          sudo sed -i 's|^URIs: .*|URIs: https://archive.ubuntu.com/ubuntu/|' /etc/apt/sources.list.d/ubuntu.sources
           sudo tee /etc/apt/sources.list.d/ports-riscv64.sources > /dev/null <<'EOF'
           Types: deb
           URIs: http://ports.ubuntu.com/ubuntu-ports
@@ -2670,7 +2723,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends gcc-riscv64-linux-gnu \
             g++-riscv64-linux-gnu clang libclang-dev lld cmake ninja-build meson pkg-config \
             make libssl-dev libsodium-dev qemu-user-static
-          sudo apt-get install -y --no-install-recommends \
+          # linux-libc-dev (amd64) is named so apt upgrades the runner's copy to the riscv64
+          # version when new kernel headers came out after the runner image was built.
+          sudo apt-get install -y --no-install-recommends linux-libc-dev \
             libc6-dev:riscv64 libgtk-3-dev:riscv64 libxcb-randr0-dev:riscv64 \
             libxcb-shape0-dev:riscv64 libxcb-xfixes0-dev:riscv64 libxdo-dev:riscv64 \
             libxfixes-dev:riscv64 libasound2-dev:riscv64 libpulse-dev:riscv64 libva-dev:riscv64 \
@@ -2938,18 +2993,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
@@ -3191,7 +3252,27 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization
+        shell: bash
+        run: |
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
+          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
+          if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply --ignore-whitespace .github/patches/hbb_common-config.patch
+          fi
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -3267,7 +3348,27 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
+
+      - name: Apply Hangzhou Baidao customization
+        shell: bash
+        run: |
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
+          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
+          if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
+            git apply --ignore-whitespace .github/patches/hbb_common-config.patch
+          fi
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -3330,18 +3431,24 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
-      - name: Apply Hangzhou Baidao customization (Android)
+      - name: Apply Hangzhou Baidao customization
         shell: bash
         run: |
-          # 与 Windows job 一致的三个定制补丁；幂等，已应用则跳过。
-          if git apply --check --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/rustdesk-baidao-cn.patch
+          # Hangzhou Baidao: idempotently apply every customization patch.
+          for p in rustdesk-baidao-cn default-password disable-auto-update; do
+            if git apply --check --ignore-whitespace ".github/patches/$p.patch" 2>/dev/null; then
+              git apply --ignore-whitespace ".github/patches/$p.patch"
+            fi
+          done
+          if [ -f .github/patches/incoming-only.patch ]; then
+            if git apply --check --ignore-whitespace .github/patches/incoming-only.patch 2>/dev/null; then
+              git apply --ignore-whitespace .github/patches/incoming-only.patch
+            fi
           fi
-          if git apply --check --ignore-whitespace .github/patches/default-password.patch 2>/dev/null; then
-            git apply --ignore-whitespace .github/patches/default-password.patch
-          fi
+          # libs/hbb_common is a submodule; patched at build time after checkout.
           if git apply --check --ignore-whitespace .github/patches/hbb_common-config.patch 2>/dev/null; then
             git apply --ignore-whitespace .github/patches/hbb_common-config.patch
           fi
