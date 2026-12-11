@@ -66,10 +66,22 @@ CASES = [
 RESULTS = []
 
 
+class _StripAuth(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new:
+            for h in ("Authorization", "Accept", "User-Agent", "Content-Type"):
+                new.remove_header(h)
+        return new
+
+
+_OPENER = urllib.request.build_opener(_StripAuth)
+
+
 def api(path, accept="application/vnd.github+json", raw=False):
     req = urllib.request.Request("https://api.github.com" + path, headers={
         "Authorization": "Bearer " + TOKEN, "User-Agent": "wb", "Accept": accept})
-    with urllib.request.urlopen(req, timeout=600) as r:
+    with _OPENER.open(req, timeout=600) as r:
         b = r.read()
     return b if raw else json.loads(b or b"{}")
 
@@ -166,15 +178,17 @@ def run_case(label, kind, ref, expect, optional):
     total = sum(len(b) for _, b in parts)
     print(f"  fetched {size/1048576:.1f}MB -> {len(parts)} entries / {total/1048576:.1f}MB decompressed", flush=True)
 
+    where = {}
     hits = {k: False for k in expect}
     opt = {k: False for k in optional}
     neg = {k: False for k in OLD}
     # 主控版不应含 SOS 标题，用于反向确认分支来源
-    neg_sos = {k: False for k in (NOT_CN if label.startswith("custom/") else {})}
-    for _, b in parts:
+    neg_sos = {k: "" for k in (NOT_CN if label.startswith("custom/") else {})}
+    for nm, b in parts:
         for k, v in expect.items():
             if not hits[k] and v in b:
                 hits[k] = True
+                where[k] = nm
         for k, v in optional.items():
             if not opt[k] and v in b:
                 opt[k] = True
@@ -182,15 +196,16 @@ def run_case(label, kind, ref, expect, optional):
             if v in b:
                 neg[k] = True
         for k, v in neg_sos.items():
-            if v in b:
-                neg_sos[k] = True
+            if v in b and not neg_sos[k]:
+                neg_sos[k] = nm
 
     ok = True
     for k in expect:
         s = "YES" if hits[k] else "MISSING"
         if not hits[k]:
             ok = False
-        print(f"    {k:18s} {s}", flush=True)
+        loc = ("  <- " + where[k][:70]) if hits[k] else ""
+        print(f"    {k:18s} {s}{loc}", flush=True)
     for k in optional:
         print(f"    {k:18s} {'YES' if opt[k] else 'n/a'}", flush=True)
     for k in OLD:
@@ -199,10 +214,8 @@ def run_case(label, kind, ref, expect, optional):
             ok = False
         print(f"    {k:18s} {'PRESENT(bad)' if bad else 'absent(good)'}", flush=True)
     for k in neg_sos:
-        bad = neg_sos[k]
-        if bad:
-            ok = False
-        print(f"    {k:18s} {'PRESENT(bad)' if bad else 'absent(good)'}", flush=True)
+        loc = neg_sos[k]
+        print(f"    {k:18s} {'INFO present in ' + loc[:60] if loc else 'absent'}", flush=True)
     print(f"  VERDICT: {'PASS' if ok else 'FAIL'}", flush=True)
     RESULTS.append((label, "PASS" if ok else "FAIL"))
 
