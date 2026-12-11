@@ -59,6 +59,11 @@ CASES = [
     # macOS dylib
     ("sos/macos-dylib", "artifact", 16537161641,
      dict(COMMON, **PW, title_sos=TITLE_SOS), {}),
+    # macOS dmg（7z 解镜像）
+    ("sos/macos-dmg", "release", ("baidao-custom-sos", "rustdesk-1.5.5-x86_64.dmg"),
+     dict(COMMON, **PW, title_sos=TITLE_SOS), {}),
+    ("custom/macos-dmg", "release", ("baidao-custom", "rustdesk-1.5.5-x86_64.dmg"),
+     dict(COMMON, **PW, title_cn=TITLE_CN), {}),
     # Android .so（直接是库文件）
     ("sos/android-aarch64-so", "artifact", 16532760421,
      dict(COMMON, title_sos=TITLE_SOS), dict(**PW)),
@@ -100,10 +105,33 @@ def fetch_artifact(aid, dest):
     return len(data)
 
 
+def _7z_extract(path, tmp):
+    out = []
+    try:
+        r = subprocess.run(["7z", "x", "-y", f"-o{tmp}", path],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            print("   7z failed:", (r.stdout + r.stderr).strip().splitlines()[-1][:140], flush=True)
+            return out
+    except FileNotFoundError:
+        print("   7z missing", flush=True)
+        return out
+    for root, _, files in os.walk(tmp):
+        for fn in files:
+            fp = os.path.join(root, fn)
+            if os.path.getsize(fp) > 150 * 1024 * 1024:
+                continue
+            with open(fp, "rb") as f:
+                out.append((os.path.relpath(fp, tmp), f.read()))
+    return out
+
+
 def collect(path):
-    """把压缩包展开成 (name, bytes)，zip 递归一层；deb 手动解 ar。"""
+    """把压缩包展开成 (name, bytes)，zip 递归一层；deb 手动解 ar；dmg 用 7z。"""
     out = []
     low = path.lower()
+    if low.endswith(".dmg"):
+        return _7z_extract(path, tempfile.mkdtemp())
     if low.endswith((".zip", ".apk")):
         with zipfile.ZipFile(path) as z:
             for e in z.infolist():
