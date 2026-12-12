@@ -1,5 +1,5 @@
 diff --git a/src/common.rs b/src/common.rs
-index b017dd1..c2ce3dd 100644
+index b017dd1..91935cc 100644
 --- a/src/common.rs
 +++ b/src/common.rs
 @@ -1067,13 +1067,8 @@ pub fn is_modifier(evt: &KeyEvent) -> bool {
@@ -18,19 +18,18 @@ index b017dd1..c2ce3dd 100644
  }
  
  pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
-diff --git a/src/updater.rs b/src/updater.rs
-index 5337439..eae9001 100644
---- a/src/updater.rs
-+++ b/src/updater.rs
-@@ -186,7 +186,11 @@ fn start_auto_update_check_(rx_msg: Receiver<UpdateMsg>) {
+@@ -2535,6 +2530,14 @@ pub fn load_custom_client() {
+         };
+         read_custom_client(&data.trim());
      }
++    // Hangzhou Baidao: keep "Check for software update on startup" OFF by default
++    // and non-overridable. Flutter reads LocalConfig::get_option() whose top layer
++    // is OVERWRITE_LOCAL_SETTINGS; is_option_can_save() refuses to persist user
++    // changes for keys already present in that layer.
++    config::OVERWRITE_LOCAL_SETTINGS
++        .write()
++        .unwrap()
++        .insert("enable-check-update".to_owned(), "N".to_owned());
  }
  
-+#[allow(unreachable_code, unused_variables)]
- fn check_update(manually: bool) -> ResultType<()> {
-+    // Hangzhou Baidao: all automatic and manual update checks are disabled.
-+    log::info!("Hangzhou Baidao: update check disabled");
-+    return Ok(());
-     // On macOS, auto-update is handled by check_update_as_root() in the service process.
-     // The shared check_update() path is only used for manual update checks from the GUI.
-     #[cfg(target_os = "macos")]
+ fn read_custom_client_advanced_settings(

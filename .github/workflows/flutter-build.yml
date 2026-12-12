@@ -249,6 +249,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -732,6 +733,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -1000,6 +1002,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -1163,6 +1166,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -1775,6 +1779,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -2111,6 +2116,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -2317,6 +2323,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -2811,6 +2818,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -3152,6 +3160,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -3425,6 +3434,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -3535,6 +3545,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then
@@ -3632,6 +3643,7 @@ jobs:
           grep -q "杭州百道" src/lang/cn.rs || { echo "::error::cn.rs title customization missing"; missing=1; }
           grep -q "ensure_default_permanent_password" src/server.rs || { echo "::error::default permanent password missing"; missing=1; }
           grep -q "startup update check disabled" src/common.rs || { echo "::error::startup update check not disabled"; missing=1; }
+          grep -q '"enable-check-update"' src/common.rs || { echo "::error::startup update checkbox not forced off"; missing=1; }
           grep -q "update check disabled" src/updater.rs || { echo "::error::auto update not disabled"; missing=1; }
           grep -q "wf.zonespace.dpdns.org" libs/hbb_common/src/config.rs || { echo "::error::server constants not customized"; missing=1; }
           if [ -f .github/patches/incoming-only.patch ]; then

@@ -2540,6 +2540,14 @@ pub fn load_custom_client() {
         };
         read_custom_client(&data.trim());
     }
+    // Hangzhou Baidao: keep "Check for software update on startup" OFF by default
+    // and non-overridable. Flutter reads LocalConfig::get_option() whose top layer
+    // is OVERWRITE_LOCAL_SETTINGS; is_option_can_save() refuses to persist user
+    // changes for keys already present in that layer.
+    config::OVERWRITE_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert("enable-check-update".to_owned(), "N".to_owned());
 }
 
 fn read_custom_client_advanced_settings(
